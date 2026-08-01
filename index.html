@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ශ්‍රී සුභ මංගලම් - හිරාගා & සංසර</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700;800&family=Cinzel:wght@600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --burgundy: #7a1c1c;
+      --bg-color: #fffdf9;
+      --text-dark: #333333;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      font-family: 'Abhaya Libre', serif;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Falling Petals Canvas Overlay */
+    #petals-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    /* Main Invitation Card Container */
+    .card-container {
+      max-width: 550px;
+      margin: 30px auto;
+      background: #ffffff;
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 15px 35px rgba(212, 175, 55, 0.2);
+      text-align: center;
+      position: relative;
+      animation: fadeInContainer 1.2s ease-out;
+    }
+
+    @keyframes fadeInContainer {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Decorative Gold Border Corners */
+    .corner-decor {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--gold);
+    }
+    .top-left { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+    .top-right { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+    .bottom-left { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+    .bottom-right { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+    /* Header Title */
+    .title {
+      font-size: 2.2rem;
+      color: var(--burgundy);
+      font-weight: 800;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+      animation: pulseGlow 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); color: var(--gold); }
+    }
+
+    /* ===================================================
+       SPECIAL ANIMATION: GROOM & BRIDE COMING TOGETHER 
+       =================================================== */
+    .animation-stage {
+      position: relative;
+      width: 320px;
+      height: 280px;
+      margin: 10px auto;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Left Half - Groom */
+    .groom-half {
+      position: absolute;
+      width: 160px;
+      height: 280px;
+      left: 0;
+      background: url('couple.jpg') no-repeat left center;
+      background-size: 320px 280px;
+      animation: groomSlideIn 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    /* Right Half - Bride */
+    .bride-half {
+      position: absolute;
+      width: 160px;
+      height: 280px;
+      right: 0;
+      background: url('couple.jpg') no-repeat right center;
+      background-size: 320px 280px;
+      animation: brideSlideIn 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    /* Floating Heart Effect when they meet */
+    .engagement-heart {
+      position: absolute;
+      font-size: 2.5rem;
+      top: 20%;
+      opacity: 0;
+      animation: popHeart 1s ease-out 2.2s forwards, floatHeart 3s ease-in-out 3.2s infinite;
+      z-index: 10;
+    }
+
+    @keyframes groomSlideIn {
+      0% { transform: translateX(-150px); opacity: 0; }
+      70% { transform: translateX(5px); opacity: 1; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes brideSlideIn {
+      0% { transform: translateX(150px); opacity: 0; }
+      70% { transform: translateX(-5px); opacity: 1; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes popHeart {
+      0% { transform: scale(0); opacity: 0; }
+      80% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Parents Section */
+    .parents-section {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .parents-box { width: 48%; }
+
+    /* Names */
+    .couple-names {
+      font-size: 2.5rem;
+      color: var(--burgundy);
+      font-family: 'Great Vibes', cursive;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    .rings-icon {
+      font-size: 2rem;
+      margin: 5px 0;
+      display: inline-block;
+      animation: spinRings 6s infinite linear;
+    }
+
+    /* Event Details */
+    .details-box {
+      background: var(--gold-light);
+      padding: 15px;
+      border-radius: 12px;
+      margin: 20px 0;
+      border: 1px dashed var(--gold);
+    }
+
+    .date-text { font-size: 1.3rem; font-weight: bold; color: var(--burgundy); }
+    .time-text { font-size: 1.1rem; margin-top: 5px; }
+
+    /* Countdown Timer */
+    .countdown-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .time-card {
+      background: var(--burgundy);
+      color: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      min-width: 60px;
+    }
+    .time-card span { display: block; font-size: 1.4rem; font-weight: bold; }
+    .time-card label { font-size: 0.75rem; text-transform: uppercase; }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), #b38f2a);
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+      transition: all 0.3s ease;
+      margin: 10px 5px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.6);
+    }
+
+    /* RSVP Section */
+    .rsvp-form {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+    .input-field {
+      width: 80%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    /* Audio Toggle Button */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--burgundy);
+      color: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 100;
+      border: 2px solid var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="petals-canvas"></canvas>
+
+  <audio id="bg-music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=soft-romantic-wedding-piano-112345.mp3" type="audio/mpeg" />
+  </audio>
+  
+  <div class="music-btn" onclick="toggleMusic()" title="Play / Pause Music">
+    🎵
+  </div>
+
+  <div class="card-container">
+    <div class="corner-decor top-left"></div>
+    <div class="corner-decor top-right"></div>
+    <div class="corner-decor bottom-left"></div>
+    <div class="corner-decor bottom-right"></div>
+
+    <div class="title">ශ්‍රී සුභ මංගලම්</div>
+    
+    <div class="animation-stage">
+      <div class="groom-half"></div>
+      <div class="bride-half"></div>
+      <div class="engagement-heart">💖</div>
+    </div>
+
+    <div class="parents-section">
+      <div class="parents-box">
+        <p>නිශ්ශංක නානායක්කාරගේ මෑණියන්ගේ සහ</p>
+        <p>සනෝජා රංජනී මෑණියන්ගේ ආදරණීය දියණිය</p>
+      </div>
+      <div class="parents-box">
+        <p>නාරද විජේසුන්දර මෑණියන්ගේ සහ</p>
+        <p>වන්දනා මනෝරි මෑණියන්ගේ ආදරණීය පුත්</p>
+      </div>
+    </div>
+
+    <div class="couple-names">හිරාගා <span class="rings-icon">💍</span> සංසර</div>
+
+    <p style="font-size: 1.1rem;">සමඟ අතිනත ගැනීමේ මංගල නිමිතියෙන්,</p>
+
+    <div class="details-box">
+      <div class="date-text">2026 අගෝස්තු මස 18 වන දින</div>
+      <div class="time-text"><b>ස්ථානය:</b> මාතර Willow හෝටලය</div>
+      <div class="time-text"><b>වේලාව:</b> පූර්වාහ්න 9.00 සිට අපරභාග 4.30 දක්වා</div>
+    </div>
+
+    <div class="countdown-container">
+      <div class="time-card"><span id="days">00</span><label>දින</label></div>
+      <div class="time-card"><span id="hours">00</span><label>පැය</label></div>
+      <div class="time-card"><span id="minutes">00</span><label>මිනිත්තු</label></div>
+      <div class="time-card"><span id="seconds">00</span><label>තත්පර</label></div>
+    </div>
+
+    <a href="https://maps.google.com" target="_blank" class="btn">📍 Location (Google Maps)</a>
+
+    <div class="rsvp-form">
+      <h3>ඔබගේ පැමිණීම තහවුරු කරන්න (RSVP)</h3>
+      <input type="text" id="guestName" class="input-field" placeholder="ඔබගේ නම" /><br/>
+      <select id="guestCount" class="input-field">
+        <option value="1">1 අයෙක්</option>
+        <option value="2">2 දෙනෙක්</option>
+        <option value="3">3 දෙනෙක් හෝ වැඩි</option>
+      </select><br/>
+      <button class="btn" onclick="submitRSVP()">ස්තූතියි! පැමිණීම Confirm කරන්න</button>
+      <p id="rsvpMsg" style="color: green; margin-top: 10px; font-weight: bold;"></p>
+    </div>
+
+    <p style="margin-top: 20px; font-size: 0.9rem; color: #777;">
+      පැමිණෙන ප්‍රිය සම්භාෂණයට සහභාගී වන මෙන් ගෞරවයෙන් ඇරයුම් කරමු!
+    </p>
+  </div>
+
+  <script>
+    // 1. Countdown Timer Logic
+    const weddingDate = new Date("Aug 18, 2026 09:00:00").getTime();
+    
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if(distance > 0) {
+        document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+        document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+      }
+    }, 1000);
+
+    // 2. Music Toggle
+    function toggleMusic() {
+      const audio = document.getElementById("bg-music");
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    }
+
+    // 3. Simple RSVP Handler
+    function submitRSVP() {
+      const name = document.getElementById("guestName").value;
+      if (name.trim() === "") {
+        alert("කරුණාකර ඔබගේ නම ඇතුළත් කරන්න.");
+        return;
+      }
+      document.getElementById("rsvpMsg").innerText = `ස්තූතියි ${name}! ඔබගේ පැමිණීම සටහන් කරගන්නා ලදී.`;
+      document.getElementById("guestName").value = "";
+    }
+
+    // 4. Falling Flower Petals Canvas Animation
+    const canvas = document.getElementById('petals-canvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const petals = Array.from({ length: 25 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 8 + 5,
+      speedY: Math.random() * 1.5 + 0.5,
+      speedX: Math.random() * 1 - 0.5,
+      opacity: Math.random() * 0.7 + 0.3
+    }));
+
+    function animatePetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      petals.forEach(p => {
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(212, 175, 55, ${p.opacity})`;
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        p.y += p.speedY;
+        p.x += p.speedX;
+
+        if (p.y > canvas.height) {
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+
+      requestAnimationFrame(animatePetals);
+    }
+
+    animatePetals();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
